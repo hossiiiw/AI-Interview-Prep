@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>جزوه مرور پایتون و OOP | آمادگی مصاحبه کارآموزی</title>
+    <style>
+      :root {
+        --bg: #f5f3fb;
+        --surface: #fff;
+        --text: #211d32;
+        --muted: #716b83;
+        --primary: #7650d8;
+        --primary2: #eee8ff;
+        --border: #e5def2;
+        --code: #17152b;
+        --green: #16865b;
+        --orange: #a65b13;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Tahoma, Arial, sans-serif;
+        line-height: 1.9;
+      }
+      header {
+        background: linear-gradient(135deg, #241747, #6843b8);
+        color: #fff;
+        padding: 42px 20px;
+      }
+      .wrap {
+        max-width: 1000px;
+        margin: auto;
+        padding: 0 18px;
+      }
+      h1 {
+        font-size: clamp(25px, 4vw, 38px);
+        margin: 0 0 8px;
+      }
+      header p {
+        margin: 0;
+        color: #e8ddff;
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        background: #ffff;
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(12px);
+        z-index: 5;
+        padding: 10px 0;
+      }
+      nav .wrap {
+        display: flex;
+        gap: 8px;
+        overflow: auto;
+        white-space: nowrap;
+      }
+      nav a {
+        color: var(--primary);
+        text-decoration: none;
+        background: var(--primary2);
+        padding: 5px 11px;
+        border-radius: 20px;
+        font-size: 13px;
+      }
+      main {
+        padding: 28px 0 60px;
+      }
+      .intro,
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 22px;
+        margin: 0 0 18px;
+        box-shadow: 0 4px 18px #30205a08;
+      }
+      h2 {
+        font-size: 23px;
+        margin: 0 0 14px;
+        color: #39266b;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 9px;
+      }
+      h3 {
+        font-size: 17px;
+        margin: 18px 0 7px;
+        color: #4d3784;
+      }
+      p {
+        margin: 8px 0;
+      }
+      ul,
+      ol {
+        padding-right: 23px;
+      }
+      li {
+        margin: 4px 0;
+      }
+      code {
+        font-family: Consolas, monospace;
+        direction: ltr;
+        unicode-bidi: embed;
+        background: #f0edf7;
+        padding: 2px 6px;
+        border-radius: 5px;
+        color: #5735a1;
+      }
+      pre {
+        direction: ltr;
+        text-align: left;
+        overflow: auto;
+        background: var(--code);
+        color: #f2efff;
+        padding: 16px;
+        border-radius: 12px;
+        line-height: 1.65;
+        font:
+          14px/1.65 Consolas,
+          monospace;
+        white-space: pre;
+      }
+      pre code {
+        background: none;
+        color: inherit;
+        padding: 0;
+      }
+      .note {
+        border-right: 4px solid var(--primary);
+        background: #f4f0ff;
+        padding: 10px 14px;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+      .warn {
+        border-right: 4px solid #d18a35;
+        background: #fff7e9;
+        padding: 10px 14px;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0;
+        font-size: 14px;
+      }
+      td,
+      th {
+        border: 1px solid var(--border);
+        padding: 9px;
+        text-align: right;
+      }
+      th {
+        background: #f1edfa;
+      }
+      .tag {
+        display: inline-block;
+        border-radius: 20px;
+        padding: 2px 10px;
+        background: #e6f6ee;
+        color: var(--green);
+        font-size: 12px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+      }
+      .mini {
+        background: #faf9fd;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 13px;
+      }
+      footer {
+        text-align: center;
+        color: var(--muted);
+        padding: 25px;
+      }
+      @media print {
+        body {
+          background: #fff;
+        }
+        .card,
+        .intro {
+          box-shadow: none;
+          break-inside: avoid;
+        }
+        nav {
+          display: none;
+        }
+        header {
+          background: #fff;
+          color: #111;
+          padding: 20px 0;
+        }
+        header p {
+          color: #444;
+        }
+        pre {
+          white-space: pre-wrap;
+          word-break: break-word;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <h1>جزوه مرور پایتون و برنامه‌نویسی شی‌گرا</h1>
+        <p>آمادگی مصاحبه کارآموزی هوش مصنوعی · خلاصه مباحث مرورشده</p>
+      </div>
+    </header>
+    <nav>
+      <div class="wrap">
+        <a href="#types">انواع داده</a><a href="#list">List</a
+        ><a href="#tuple-set">Tuple و Set</a><a href="#dict">Dictionary</a
+        ><a href="#compare">== و is</a><a href="#comprehension">Comprehension</a
+        ><a href="#lambda">Lambda</a><a href="#functions">Functions</a
+        ><a href="#args">args و kwargs</a><a href="#oop">OOP</a>
+      </div>
+    </nav>
+    <main class="wrap">
+      <section class="intro">
+        <h2>چطور از این جزوه استفاده کنم؟</h2>
+        <ul>
+          <li>
+            اول تعریف هر مفهوم را بخوان و بعد مثال کد را خودت پیش‌بینی کن.
+          </li>
+          <li>کدها را در محیط پایتون اجرا کن؛ فقط خواندن کد کافی نیست.</li>
+          <li>
+            برای مرور سریع، نکته‌های برجسته و تفاوت‌های مهم هر بخش را بخوان.
+          </li>
+          <li>
+            این جزوه مباحثی را پوشش می‌دهد که در جلسه‌های اخیر مطالعه کردیم؛
+            <b>Abstraction</b> هنوز در برنامه آموزش قرار دارد.
+          </li>
+        </ul>
+        <div class="note">
+          <b>روش پیشنهادی مرور فردا:</b> ابتدا ۱۵ دقیقه ساختارهای داده، سپس ۱۵
+          دقیقه توابع و در پایان ۲۰ دقیقه مفاهیم OOP و اجرای مثال‌ها.
+        </div>
+      </section>
+
+      <section class="card" id="types">
+        <h2>۱. متغیرها و انواع داده (Data Types)</h2>
+        <p>
+          متغیر نامی است که به یک مقدار اشاره می‌کند. در پایتون لازم نیست نوع
+          متغیر را از قبل اعلام کنیم؛ نوع در زمان اجرا از مقدار مشخص می‌شود
+          (Dynamic Typing).
+        </p>
+        <pre><code>age = 22
+name = "Ali"
+height = 1.78
+is_student = True
+
+print(type(age))       # &lt;class 'int'&gt;
+print(type(name))      # &lt;class 'str'&gt;</code></pre>
+        <div class="grid">
+          <div class="mini"><b>int</b><br />عدد صحیح: <code>10</code></div>
+          <div class="mini">
+            <b>float</b><br />عدد اعشاری: <code>3.14</code>
+          </div>
+          <div class="mini"><b>str</b><br />رشته: <code>"Python"</code></div>
+          <div class="mini">
+            <b>bool</b><br />درست/نادرست: <code>True</code>
+          </div>
+          <div class="mini">
+            <b>list</b><br />لیست قابل تغییر: <code>[1, 2]</code>
+          </div>
+          <div class="mini">
+            <b>tuple</b><br />تاپل غیرقابل تغییر: <code>(1, 2)</code>
+          </div>
+          <div class="mini">
+            <b>set</b><br />مجموعه بدون عضو تکراری: <code>{1, 2}</code>
+          </div>
+          <div class="mini">
+            <b>dict</b><br />کلید و مقدار: <code>{"name": "Ali"}</code>
+          </div>
+        </div>
+        <h3>Mutable و Immutable</h3>
+        <p>
+          <b>Mutable:</b> شیء پس از ساخته‌شدن قابل تغییر است؛ مانند list، dict و
+          set.
+        </p>
+        <p>
+          <b>Immutable:</b> خود شیء قابل تغییر نیست؛ مانند int، float، bool، str
+          و tuple.
+        </p>
+        <pre><code>a = [1, 2]
+a.append(3)       # مجاز؛ list تغییر می‌کند
+
+text = "Hi"
+# text[0] = "B"   # خطا؛ str تغییرپذیر نیست</code></pre>
+      </section>
+
+      <section class="card" id="list">
+        <h2>۲. List</h2>
+        <p>
+          لیست مجموعه‌ای مرتب، قابل تغییر و دارای امکان عضو تکراری است. اندیس از
+          صفر شروع می‌شود.
+        </p>
+        <pre><code>numbers = [10, 20, 30, 40, 50]
+print(numbers[0])    # 10
+print(numbers[-1])   # 50
+print(numbers[1:4])  # [20, 30, 40]
+print(numbers[::-1]) # معکوس لیست</code></pre>
+        <h3>ساختار برش (Slicing)</h3>
+        <p>
+          <code>items[start:stop:step]</code>؛ اندیس stop در خروجی نیست. گام
+          منفی حرکت از انتهای لیست به ابتدا را ممکن می‌کند.
+        </p>
+        <h3>متدهای پرکاربرد</h3>
+        <table>
+          <tr>
+            <th>متد</th>
+            <th>کاربرد</th>
+          </tr>
+          <tr>
+            <td><code>append(x)</code></td>
+            <td>افزودن یک عضو در انتها</td>
+          </tr>
+          <tr>
+            <td><code>extend(iterable)</code></td>
+            <td>افزودن تک‌تک اعضای یک iterable</td>
+          </tr>
+          <tr>
+            <td><code>insert(i, x)</code></td>
+            <td>افزودن در اندیس مشخص</td>
+          </tr>
+          <tr>
+            <td><code>remove(x)</code></td>
+            <td>حذف اولین عضو با مقدار x</td>
+          </tr>
+          <tr>
+            <td><code>pop(i)</code></td>
+            <td>حذف و برگرداندن عضو؛ پیش‌فرض آخرین عضو</td>
+          </tr>
+          <tr>
+            <td><code>clear()</code></td>
+            <td>خالی‌کردن لیست</td>
+          </tr>
+          <tr>
+            <td><code>index(x)</code></td>
+            <td>اندیس اولین رخداد x</td>
+          </tr>
+          <tr>
+            <td><code>count(x)</code></td>
+            <td>تعداد رخدادهای x</td>
+          </tr>
+          <tr>
+            <td><code>sort()</code></td>
+            <td>مرتب‌سازی خود لیست</td>
+          </tr>
+          <tr>
+            <td><code>reverse()</code></td>
+            <td>معکوس‌کردن ترتیب خود لیست</td>
+          </tr>
+        </table>
+        <div class="note">
+          <b>append و extend:</b> <code>append([3,4])</code> لیست را به‌عنوان یک
+          عضو اضافه می‌کند؛ <code>extend([3,4])</code> دو عضو جدا اضافه می‌کند.
+        </div>
+        <div class="note">
+          <b>sort و sorted:</b> <code>list.sort()</code> خود لیست را تغییر
+          می‌دهد و معمولاً <code>None</code> برمی‌گرداند؛
+          <code>sorted(list)</code> یک لیست مرتب جدید می‌سازد.
+        </div>
+        <h3>پیمایش و enumerate</h3>
+        <pre><code>names = ["Ali", "Sara"]
+for index, name in enumerate(names):
+    print(index, name)</code></pre>
+        <h3>کپی لیست</h3>
+        <pre><code>a = [1, 2, 3]
+b = a          # هر دو نام به همان لیست اشاره می‌کنند
+c = a.copy()   # یک کپی سطحی مستقل می‌سازد</code></pre>
+      </section>
+
+      <section class="card" id="tuple-set">
+        <h2>۳. Tuple و Set</h2>
+        <h3>Tuple</h3>
+        <p>
+          تاپل مرتب است، عضو تکراری می‌پذیرد اما پس از ساخته‌شدن قابل تغییر
+          نیست.
+        </p>
+        <pre><code>point = (10, 20)
+print(point[0])   # 10
+
+single = (10,)    # تاپل تک‌عضوی
+not_tuple = (10)  # یک عدد int است</code></pre>
+        <p>
+          متدهای رایج Tuple: <code>count()</code> و <code>index()</code>. چون
+          immutable است، متدهایی مثل append ندارد.
+        </p>
+        <h3>Set</h3>
+        <p>
+          مجموعه‌ای از اعضای یکتا است. ترتیب قابل اتکا و اندیس‌گذاری ندارد. اعضا
+          باید hashable باشند.
+        </p>
+        <pre><code>numbers = {1, 2, 2, 3}
+print(numbers)  # {1, 2, 3}؛ ترتیب نمایش ممکن است متفاوت باشد
+
+empty_set = set()  # {} یک دیکشنری خالی است
+numbers.add(4)
+numbers.discard(9) # اگر 9 نباشد خطا نمی‌دهد</code></pre>
+        <table>
+          <tr>
+            <th>عملیات</th>
+            <th>نماد</th>
+            <th>معنی</th>
+          </tr>
+          <tr>
+            <td>Union</td>
+            <td><code>A | B</code></td>
+            <td>اعضای هر دو مجموعه</td>
+          </tr>
+          <tr>
+            <td>Intersection</td>
+            <td><code>A &amp; B</code></td>
+            <td>اعضای مشترک</td>
+          </tr>
+          <tr>
+            <td>Difference</td>
+            <td><code>A - B</code></td>
+            <td>اعضای A که در B نیستند</td>
+          </tr>
+          <tr>
+            <td>Symmetric Difference</td>
+            <td><code>A ^ B</code></td>
+            <td>اعضایی که فقط در یکی از دو مجموعه‌اند</td>
+          </tr>
+        </table>
+        <p>
+          <code>remove(x)</code> اگر عضو نباشد خطا می‌دهد؛
+          <code>discard(x)</code> خطا نمی‌دهد. <code>pop()</code> یک عضو دلخواه
+          را حذف و برمی‌گرداند.
+        </p>
+      </section>
+
+      <section class="card" id="dict">
+        <h2>۴. Dictionary</h2>
+        <p>
+          دیکشنری داده‌ها را به شکل جفت‌های key-value نگه می‌دارد. کلیدها یکتا و
+          hashable هستند؛ مقدارها می‌توانند تکراری باشند.
+        </p>
+        <pre><code>user = {
+    "name": "Ali",
+    "age": 22
+}
+
+print(user["name"])       # Ali
+print(user.get("email"))  # None؛ اگر کلید نباشد
+
+user["age"] = 23          # تغییر مقدار
+user["city"] = "Tehran"   # افزودن کلید جدید
+user.update({"active": True})</code></pre>
+        <h3>تفاوت get و براکت</h3>
+        <ul>
+          <li>
+            <code>user["email"]</code> اگر کلید وجود نداشته باشد
+            <code>KeyError</code> می‌دهد.
+          </li>
+          <li>
+            <code>user.get("email")</code> در صورت نبودن کلید، پیش‌فرض
+            <code>None</code> را می‌دهد؛ می‌توان مقدار پیش‌فرض دیگری هم تعیین
+            کرد.
+          </li>
+        </ul>
+        <h3>حذف و پیمایش</h3>
+        <pre><code>user.pop("age")       # حذف و برگرداندن مقدار age
+del user["name"]      # حذف کلید
+user.clear()          # خالی‌کردن دیکشنری
+
+for key in user:
+    print(key)
+
+for value in user.values():
+    print(value)
+
+for key, value in user.items():
+    print(key, value)</code></pre>
+        <p>
+          دیکشنری تو در تو (Nested Dictionary) برای داده‌های ساختاریافته مثل
+          پروفایل کاربران یا پاسخ API کاربرد دارد.
+        </p>
+      </section>
+
+      <section class="card" id="compare">
+        <h2>۵. تفاوت == و is</h2>
+        <p>
+          <code>==</code> بررسی می‌کند دو مقدار برابرند یا نه.
+          <code>is</code> بررسی می‌کند دو ارجاع دقیقاً به یک شیء واحد اشاره
+          می‌کنند یا نه.
+        </p>
+        <pre><code>a = [1, 2, 3]
+b = [1, 2, 3]
+
+print(a == b)  # True؛ محتوا برابر است
+print(a is b)  # False؛ دو لیست جدا هستند
+
+c = a
+print(a is c)  # True؛ هر دو به همان شیء اشاره دارند</code></pre>
+        <div class="note">
+          برای بررسی None معمولاً از <code>if value is None:</code> استفاده
+          می‌کنیم، نه مقایسه با ==.
+        </div>
+      </section>
+
+      <section class="card" id="comprehension">
+        <h2>۶. List Comprehension</h2>
+        <p>
+          روش کوتاه ساخت لیست از روی یک iterable، معمولاً همراه با تبدیل یا
+          فیلترکردن اعضا.
+        </p>
+        <pre><code># شکل پایه
+squares = [x * x for x in range(5)]
+# [0, 1, 4, 9, 16]
+
+# فیلترکردن با if
+evens = [x for x in range(10) if x % 2 == 0]
+
+# if/else برای تبدیل شرطی
+labels = ["even" if x % 2 == 0 else "odd"
+          for x in range(5)]</code></pre>
+        <p>
+          ترتیب نوشتن شرط در حالت if/else با حالت فیلتر فرق دارد: عبارت if/else
+          قبل از for می‌آید؛ فیلتر if بعد از for قرار می‌گیرد.
+        </p>
+      </section>
+
+      <section class="card" id="lambda">
+        <h2>۷. Lambda، map و filter</h2>
+        <p>
+          Lambda تابعی کوچک و بدون نام است که یک expression دارد و نتیجه همان
+          expression را برمی‌گرداند.
+        </p>
+        <pre><code>add = lambda a, b: a + b
+print(add(2, 3))  # 5</code></pre>
+        <h3>map</h3>
+        <p>یک تابع را روی تمام اعضای iterable اعمال می‌کند.</p>
+        <pre><code>numbers = [1, 2, 3]
+result = list(map(lambda x: x * 2, numbers))
+# [2, 4, 6]</code></pre>
+        <h3>filter</h3>
+        <p>فقط اعضایی را نگه می‌دارد که شرط برایشان True باشد.</p>
+        <pre><code>numbers = [1, 2, 3, 4, 5]
+result = list(filter(lambda x: x % 2 == 0, numbers))
+# [2, 4]</code></pre>
+        <h3>مرتب‌سازی با key</h3>
+        <pre><code>users = [
+    {"name": "Ali", "age": 25},
+    {"name": "Sara", "age": 20}
+]
+users_sorted = sorted(users, key=lambda user: user["age"])</code></pre>
+        <div class="note">
+          <b>یادآوری:</b> map یعنی تبدیل همه اعضا؛ filter یعنی انتخاب بعضی اعضا
+          بر اساس شرط.
+        </div>
+      </section>
+
+      <section class="card" id="functions">
+        <h2>۸. Functions (توابع)</h2>
+        <p>
+          تابع یک بخش قابل استفاده مجدد از کد است که برای انجام یک کار مشخص
+          تعریف می‌کنیم.
+        </p>
+        <pre><code>def add(a, b):
+    result = a + b
+    return result
+
+answer = add(3, 4)
+print(answer)  # 7</code></pre>
+        <ul>
+          <li>
+            <b>Parameter:</b> نام متغیری که در تعریف تابع می‌آید؛ مثل
+            <code>a</code> و <code>b</code>.
+          </li>
+          <li>
+            <b>Argument:</b> مقدار واقعی که هنگام فراخوانی ارسال می‌کنیم؛ مثل
+            <code>3</code> و <code>4</code>.
+          </li>
+        </ul>
+        <h3>print در برابر return</h3>
+        <p>
+          <code>print()</code> فقط چیزی را نمایش می‌دهد؛
+          <code>return</code> مقدار را به محل فراخوانی برمی‌گرداند تا بتوان از
+          آن در ادامه برنامه استفاده کرد.
+        </p>
+        <pre><code>def show():
+    print("Hello")
+
+def give_value():
+    return "Hello"
+
+x = show()       # Hello چاپ می‌شود؛ x برابر None است
+y = give_value() # y برابر "Hello" است</code></pre>
+        <div class="warn">
+          اگر تابع به return نرسد، مقدار بازگشتی پیش‌فرض آن
+          <code>None</code> است. اجرای تابع نیز با رسیدن به return تمام می‌شود.
+        </div>
+      </section>
+
+      <section class="card" id="args">
+        <h2>۹. *args و **kwargs</h2>
+        <p>برای نوشتن تابعی که تعداد متغیری آرگومان بپذیرد استفاده می‌شوند.</p>
+        <pre><code>def demo(*args, **kwargs):
+    print(args)
+    print(kwargs)
+
+demo(10, 20, name="Ali", active=True)
+
+# args   -> (10, 20)؛ یک tuple
+# kwargs -> {'name': 'Ali', 'active': True}؛ یک dict</code></pre>
+        <ul>
+          <li>
+            <code>*args</code> آرگومان‌های موقعیتی اضافه را در یک tuple جمع
+            می‌کند.
+          </li>
+          <li>
+            <code>**kwargs</code> آرگومان‌های نام‌دار اضافه را در یک dictionary
+            جمع می‌کند.
+          </li>
+          <li>
+            اسم‌های args و kwargs قرارداد رایج‌اند؛ خود علامت‌های * و ** مهم
+            هستند.
+          </li>
+        </ul>
+      </section>
+
+      <section class="card" id="oop">
+        <h2>۱۰. برنامه‌نویسی شی‌گرا (OOP)</h2>
+        <p>
+          در OOP برنامه را با کلاس‌ها و اشیاء سازمان‌دهی می‌کنیم. کلاس الگو است
+          و شیء نمونه‌ای ساخته‌شده از آن الگو است.
+        </p>
+        <h3>Class و Object</h3>
+        <pre><code>class Car:
+    def __init__(self, brand):
+        self.brand = brand
+
+    def drive(self):
+        print("Car is moving")
+
+car = Car("Toyota")
+print(car.brand)  # Toyota
+car.drive()</code></pre>
+        <ul>
+          <li><code>class</code> برای تعریف کلاس است.</li>
+          <li><code>__init__</code> هنگام مقداردهی اولیه شیء اجرا می‌شود.</li>
+          <li>
+            <code>self</code> به نمونه فعلی اشاره می‌کند؛ پایتون آن را هنگام
+            فراخوانی متد نمونه به‌طور خودکار ارسال می‌کند.
+          </li>
+          <li>
+            <b>Attribute</b> ویژگی/داده شیء و <b>Method</b> تابع تعریف‌شده در
+            کلاس است.
+          </li>
+        </ul>
+        <h3>Encapsulation (کپسوله‌سازی)</h3>
+        <p>
+          یعنی داده و رفتار مرتبط را در کلاس کنار هم قرار دهیم و برای دسترسی یا
+          تغییر داده‌ها مسیر کنترل‌شده تعریف کنیم.
+        </p>
+        <pre><code>class BankAccount:
+    def __init__(self, balance):
+        self.__balance = balance
+
+    @property
+    def balance(self):
+        return self.__balance
+
+    @balance.setter
+    def balance(self, value):
+        if value >= 0:
+            self.__balance = value
+        else:
+            print("Invalid balance!")
+
+account = BankAccount(1000)
+print(account.balance)  # getter اجرا می‌شود
+account.balance = 500   # setter اجرا می‌شود
+account.balance = -10   # شرط مانع ثبت مقدار می‌شود</code></pre>
+        <div class="note">
+          <b>نکته کلیدی Property:</b> <code>@property</code> باعث می‌شود هنگام
+          خواندن <code>account.balance</code> تابع getter اجرا شود؛
+          <code>@balance.setter</code> باعث می‌شود هنگام انتساب
+          <code>account.balance = value</code> تابع setter خودکار اجرا شود. خود
+          property شرط اعتبارسنجی نیست؛ شرط داخل setter منطق کنترل مقدار است.
+        </div>
+        <ul>
+          <li>نامی بدون زیرخط معمولاً public است.</li>
+          <li>
+            یک زیرخط مثل <code>_balance</code> قراردادِ داخلی/محافظت‌شده است، نه
+            محدودیت اجباری زبان.
+          </li>
+          <li>
+            دو زیرخط مثل <code>__balance</code> باعث name mangling می‌شود؛ امنیت
+            کامل ایجاد نمی‌کند.
+          </li>
+        </ul>
+        <h3>Inheritance (وراثت)</h3>
+        <p>
+          کلاس فرزند می‌تواند ویژگی‌ها و متدهای کلاس والد را به ارث ببرد و
+          امکانات تازه‌ای اضافه کند.
+        </p>
+        <pre><code>class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def eat(self):
+        print("Eating")
+
+class Dog(Animal):
+    def bark(self):
+        print("Woof!")
+
+dog = Dog("Max")
+print(dog.name)  # از والد به ارث رسیده
+dog.eat()        # متد والد
+dog.bark()       # متد مخصوص فرزند</code></pre>
+        <p>
+          <b>Parent Class</b> کلاس والد و <b>Child Class</b> کلاس فرزند است.
+        </p>
+        <h3>super()</h3>
+        <p>
+          <code>super()</code> دسترسی به پیاده‌سازی متد بعدی در زنجیره وراثت را
+          فراهم می‌کند. در مثال ساده، برای اجرای سازنده والد از آن استفاده
+          می‌کنیم.
+        </p>
+        <pre><code>class Person:
+    def __init__(self, name):
+        self.name = name
+
+class Student(Person):
+    def __init__(self, name, major):
+        super().__init__(name)  # اجرای سازنده والد
+        self.major = major
+
+student = Student("Ali", "Computer Science")
+print(student.name)   # Ali
+print(student.major)  # Computer Science</code></pre>
+        <div class="note">
+          وقتی برای کلاس فرزند خودمان <code>__init__</code> تعریف می‌کنیم،
+          سازنده والد خودکار اجرا نمی‌شود. اگر به مقداردهی والد نیاز داریم، آن
+          را با <code>super().__init__(...)</code> فراخوانی می‌کنیم.
+        </div>
+        <h3>Method Overriding</h3>
+        <p>
+          یعنی کلاس فرزند متدی با همان نام متد والد تعریف کند تا رفتار موردنظر
+          خودش اجرا شود.
+        </p>
+        <pre><code>class Animal:
+    def sound(self):
+        print("Some sound")
+
+class Dog(Animal):
+    def sound(self):
+        print("Woof!")
+
+Dog().sound()  # Woof!</code></pre>
+        <h3>Polymorphism (چندریختی)</h3>
+        <p>
+          یک فراخوانی یا رابط مشترک می‌تواند برای اشیای مختلف رفتار متفاوتی
+          داشته باشد. در پایتون برای این کار الزاماً به وراثت نیاز نیست؛ کافی
+          است اشیاء رفتار/متد مورد انتظار را فراهم کنند.
+        </p>
+        <pre><code>class Dog:
+    def sound(self):
+        print("Woof!")
+
+class Cat:
+    def sound(self):
+        print("Meow!")
+
+def make_sound(animal):
+    animal.sound()
+
+make_sound(Dog())  # Woof!
+make_sound(Cat())  # Meow!</code></pre>
+        <h3>تفاوت چهار مفهوم اصلی OOP</h3>
+        <table>
+          <tr>
+            <th>مفهوم</th>
+            <th>خلاصه</th>
+          </tr>
+          <tr>
+            <td>Encapsulation</td>
+            <td>سازمان‌دهی داده و متد و کنترل دسترسی به داده‌ها</td>
+          </tr>
+          <tr>
+            <td>Inheritance</td>
+            <td>به ارث بردن قابلیت‌های کلاس والد</td>
+          </tr>
+          <tr>
+            <td>Polymorphism</td>
+            <td>رفتارهای متفاوت از طریق یک رابط یا فراخوانی مشترک</td>
+          </tr>
+          <tr>
+            <td>Abstraction</td>
+            <td>
+              نمایش بخش‌های ضروری و پنهان‌کردن جزئیات پیاده‌سازی؛ هنوز باید
+              مطالعه شود
+            </td>
+          </tr>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>۱۱. چک‌لیست مرور سریع مصاحبه</h2>
+        <ul>
+          <li>تفاوت List، Tuple و Set را با مثال توضیح بدهم.</li>
+          <li>
+            تفاوت <code>append</code> و <code>extend</code> و نیز
+            <code>remove</code> و <code>pop</code> را بدانم.
+          </li>
+          <li>تفاوت <code>==</code> و <code>is</code> را توضیح بدهم.</li>
+          <li>بتوانم یک List Comprehension بنویسم.</li>
+          <li>تفاوت map و filter را بدانم.</li>
+          <li>تفاوت print و return را توضیح بدهم.</li>
+          <li>بدانم *args یک tuple و **kwargs یک dict می‌سازد.</li>
+          <li>Class، Object، self و __init__ را توضیح بدهم.</li>
+          <li>کاربرد property و setter را با مثال شرح بدهم.</li>
+          <li>بتوانم وراثت، overriding و super() را توضیح بدهم.</li>
+          <li>Polymorphism را با یک تابع مشترک و دو شیء متفاوت نشان بدهم.</li>
+        </ul>
+        <div class="warn">
+          <b>موضوع بعدی در مسیر یادگیری:</b> Abstraction، سپس موضوعات تکمیلی OOP
+          مانند class/static methods، class attributes، انواع وراثت، MRO، dunder
+          methods و Composition.
+        </div>
+      </section>
+      <footer>جزوه مرور شخصی · آمادگی مصاحبه کارآموزی هوش مصنوعی</footer>
+    </main>
+  </body>
+</html>
