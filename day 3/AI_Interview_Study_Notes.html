@@ -1,0 +1,1189 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>جزوه جامع مرور پایتون، ML و Neural Network | آمادگی مصاحبه</title>
+    <style>
+      :root {
+        --bg: #f5f3fb;
+        --surface: #fff;
+        --text: #211d32;
+        --muted: #716b83;
+        --primary: #7650d8;
+        --primary2: #eee8ff;
+        --border: #e5def2;
+        --code: #17152b;
+        --green: #16865b;
+        --orange: #a65b13;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Tahoma, Arial, sans-serif;
+        line-height: 1.9;
+      }
+      header {
+        background: linear-gradient(135deg, #241747, #6843b8);
+        color: #fff;
+        padding: 42px 20px;
+      }
+      .wrap {
+        max-width: 1000px;
+        margin: auto;
+        padding: 0 18px;
+      }
+      h1 {
+        font-size: clamp(25px, 4vw, 38px);
+        margin: 0 0 8px;
+      }
+      header p {
+        margin: 0;
+        color: #e8ddff;
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        background: #ffff;
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(12px);
+        z-index: 5;
+        padding: 10px 0;
+      }
+      nav .wrap {
+        display: flex;
+        gap: 8px;
+        overflow: auto;
+        white-space: nowrap;
+      }
+      nav a {
+        color: var(--primary);
+        text-decoration: none;
+        background: var(--primary2);
+        padding: 5px 11px;
+        border-radius: 20px;
+        font-size: 13px;
+      }
+      main {
+        padding: 28px 0 60px;
+      }
+      .intro,
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 22px;
+        margin: 0 0 18px;
+        box-shadow: 0 4px 18px #30205a08;
+      }
+      h2 {
+        font-size: 23px;
+        margin: 0 0 14px;
+        color: #39266b;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 9px;
+      }
+      h3 {
+        font-size: 17px;
+        margin: 18px 0 7px;
+        color: #4d3784;
+      }
+      p {
+        margin: 8px 0;
+      }
+      ul,
+      ol {
+        padding-right: 23px;
+      }
+      li {
+        margin: 4px 0;
+      }
+      code {
+        font-family: Consolas, monospace;
+        direction: ltr;
+        unicode-bidi: embed;
+        background: #f0edf7;
+        padding: 2px 6px;
+        border-radius: 5px;
+        color: #5735a1;
+      }
+      pre {
+        direction: ltr;
+        text-align: left;
+        overflow: auto;
+        background: var(--code);
+        color: #f2efff;
+        padding: 16px;
+        border-radius: 12px;
+        line-height: 1.65;
+        font:
+          14px/1.65 Consolas,
+          monospace;
+        white-space: pre;
+      }
+      pre code {
+        background: none;
+        color: inherit;
+        padding: 0;
+      }
+      .note {
+        border-right: 4px solid var(--primary);
+        background: #f4f0ff;
+        padding: 10px 14px;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+      .warn {
+        border-right: 4px solid #d18a35;
+        background: #fff7e9;
+        padding: 10px 14px;
+        border-radius: 8px;
+        margin: 12px 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0;
+        font-size: 14px;
+      }
+      td,
+      th {
+        border: 1px solid var(--border);
+        padding: 9px;
+        text-align: right;
+      }
+      th {
+        background: #f1edfa;
+      }
+      .tag {
+        display: inline-block;
+        border-radius: 20px;
+        padding: 2px 10px;
+        background: #e6f6ee;
+        color: var(--green);
+        font-size: 12px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+      }
+      .mini {
+        background: #faf9fd;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 13px;
+      }
+      footer {
+        text-align: center;
+        color: var(--muted);
+        padding: 25px;
+      }
+      @media print {
+        body {
+          background: #fff;
+        }
+        .card,
+        .intro {
+          box-shadow: none;
+          break-inside: avoid;
+        }
+        nav {
+          display: none;
+        }
+        header {
+          background: #fff;
+          color: #111;
+          padding: 20px 0;
+        }
+        header p {
+          color: #444;
+        }
+        pre {
+          white-space: pre-wrap;
+          word-break: break-word;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <h1>جزوه مرور پایتون، یادگیری ماشین و شبکه عصبی</h1>
+        <p>آمادگی مصاحبه کارآموزی هوش مصنوعی · از مبانی پایتون تا Neural Network</p>
+      </div>
+    </header>
+    <nav>
+      <div class="wrap">
+        <a href="#types">انواع داده</a><a href="#list">List</a
+        ><a href="#tuple-set">Tuple و Set</a><a href="#dict">Dictionary</a
+        ><a href="#compare">== و is</a><a href="#comprehension">Comprehension</a
+        ><a href="#lambda">Lambda</a><a href="#functions">Functions</a
+        ><a href="#args">args و kwargs</a><a href="#oop">OOP</a>
+
+        <a href="#python-continuation">مدیریت خطا</a><a href="#files">فایل‌ها</a><a href="#json-csv">JSON و CSV</a><a href="#requests">Requests</a><a href="#async">Async</a><a href="#ml-intro">AI و ML</a><a href="#preprocessing">Preprocessing</a><a href="#metrics">Metrics</a><a href="#neural-network">Neural Network</a>
+      </div>
+    </nav>
+    <main class="wrap">
+      <section class="intro">
+        <h2>چطور از این جزوه استفاده کنم؟</h2>
+        <ul>
+          <li>
+            اول تعریف هر مفهوم را بخوان و بعد مثال کد را خودت پیش‌بینی کن.
+          </li>
+          <li>کدها را در محیط پایتون اجرا کن؛ فقط خواندن کد کافی نیست.</li>
+          <li>
+            برای مرور سریع، نکته‌های برجسته و تفاوت‌های مهم هر بخش را بخوان.
+          </li>
+          <li>
+            این جزوه مباحثی را پوشش می‌دهد که در جلسه‌های اخیر مطالعه کردیم؛
+            <b>Abstraction</b> هنوز در برنامه آموزش قرار دارد.
+          </li>
+        </ul>
+        <div class="note">
+          <b>روش پیشنهادی مرور فردا:</b> ابتدا ۱۵ دقیقه ساختارهای داده، سپس ۱۵
+          دقیقه توابع و در پایان ۲۰ دقیقه مفاهیم OOP و اجرای مثال‌ها.
+        </div>
+      </section>
+
+      <section class="card" id="types">
+        <h2>۱. متغیرها و انواع داده (Data Types)</h2>
+        <p>
+          متغیر نامی است که به یک مقدار اشاره می‌کند. در پایتون لازم نیست نوع
+          متغیر را از قبل اعلام کنیم؛ نوع در زمان اجرا از مقدار مشخص می‌شود
+          (Dynamic Typing).
+        </p>
+        <pre><code>age = 22
+name = "Ali"
+height = 1.78
+is_student = True
+
+print(type(age))       # &lt;class 'int'&gt;
+print(type(name))      # &lt;class 'str'&gt;</code></pre>
+        <div class="grid">
+          <div class="mini"><b>int</b><br />عدد صحیح: <code>10</code></div>
+          <div class="mini">
+            <b>float</b><br />عدد اعشاری: <code>3.14</code>
+          </div>
+          <div class="mini"><b>str</b><br />رشته: <code>"Python"</code></div>
+          <div class="mini">
+            <b>bool</b><br />درست/نادرست: <code>True</code>
+          </div>
+          <div class="mini">
+            <b>list</b><br />لیست قابل تغییر: <code>[1, 2]</code>
+          </div>
+          <div class="mini">
+            <b>tuple</b><br />تاپل غیرقابل تغییر: <code>(1, 2)</code>
+          </div>
+          <div class="mini">
+            <b>set</b><br />مجموعه بدون عضو تکراری: <code>{1, 2}</code>
+          </div>
+          <div class="mini">
+            <b>dict</b><br />کلید و مقدار: <code>{"name": "Ali"}</code>
+          </div>
+        </div>
+        <h3>Mutable و Immutable</h3>
+        <p>
+          <b>Mutable:</b> شیء پس از ساخته‌شدن قابل تغییر است؛ مانند list، dict و
+          set.
+        </p>
+        <p>
+          <b>Immutable:</b> خود شیء قابل تغییر نیست؛ مانند int، float، bool، str
+          و tuple.
+        </p>
+        <pre><code>a = [1, 2]
+a.append(3)       # مجاز؛ list تغییر می‌کند
+
+text = "Hi"
+# text[0] = "B"   # خطا؛ str تغییرپذیر نیست</code></pre>
+      </section>
+
+      <section class="card" id="list">
+        <h2>۲. List</h2>
+        <p>
+          لیست مجموعه‌ای مرتب، قابل تغییر و دارای امکان عضو تکراری است. اندیس از
+          صفر شروع می‌شود.
+        </p>
+        <pre><code>numbers = [10, 20, 30, 40, 50]
+print(numbers[0])    # 10
+print(numbers[-1])   # 50
+print(numbers[1:4])  # [20, 30, 40]
+print(numbers[::-1]) # معکوس لیست</code></pre>
+        <h3>ساختار برش (Slicing)</h3>
+        <p>
+          <code>items[start:stop:step]</code>؛ اندیس stop در خروجی نیست. گام
+          منفی حرکت از انتهای لیست به ابتدا را ممکن می‌کند.
+        </p>
+        <h3>متدهای پرکاربرد</h3>
+        <table>
+          <tr>
+            <th>متد</th>
+            <th>کاربرد</th>
+          </tr>
+          <tr>
+            <td><code>append(x)</code></td>
+            <td>افزودن یک عضو در انتها</td>
+          </tr>
+          <tr>
+            <td><code>extend(iterable)</code></td>
+            <td>افزودن تک‌تک اعضای یک iterable</td>
+          </tr>
+          <tr>
+            <td><code>insert(i, x)</code></td>
+            <td>افزودن در اندیس مشخص</td>
+          </tr>
+          <tr>
+            <td><code>remove(x)</code></td>
+            <td>حذف اولین عضو با مقدار x</td>
+          </tr>
+          <tr>
+            <td><code>pop(i)</code></td>
+            <td>حذف و برگرداندن عضو؛ پیش‌فرض آخرین عضو</td>
+          </tr>
+          <tr>
+            <td><code>clear()</code></td>
+            <td>خالی‌کردن لیست</td>
+          </tr>
+          <tr>
+            <td><code>index(x)</code></td>
+            <td>اندیس اولین رخداد x</td>
+          </tr>
+          <tr>
+            <td><code>count(x)</code></td>
+            <td>تعداد رخدادهای x</td>
+          </tr>
+          <tr>
+            <td><code>sort()</code></td>
+            <td>مرتب‌سازی خود لیست</td>
+          </tr>
+          <tr>
+            <td><code>reverse()</code></td>
+            <td>معکوس‌کردن ترتیب خود لیست</td>
+          </tr>
+        </table>
+        <div class="note">
+          <b>append و extend:</b> <code>append([3,4])</code> لیست را به‌عنوان یک
+          عضو اضافه می‌کند؛ <code>extend([3,4])</code> دو عضو جدا اضافه می‌کند.
+        </div>
+        <div class="note">
+          <b>sort و sorted:</b> <code>list.sort()</code> خود لیست را تغییر
+          می‌دهد و معمولاً <code>None</code> برمی‌گرداند؛
+          <code>sorted(list)</code> یک لیست مرتب جدید می‌سازد.
+        </div>
+        <h3>پیمایش و enumerate</h3>
+        <pre><code>names = ["Ali", "Sara"]
+for index, name in enumerate(names):
+    print(index, name)</code></pre>
+        <h3>کپی لیست</h3>
+        <pre><code>a = [1, 2, 3]
+b = a          # هر دو نام به همان لیست اشاره می‌کنند
+c = a.copy()   # یک کپی سطحی مستقل می‌سازد</code></pre>
+      </section>
+
+      <section class="card" id="tuple-set">
+        <h2>۳. Tuple و Set</h2>
+        <h3>Tuple</h3>
+        <p>
+          تاپل مرتب است، عضو تکراری می‌پذیرد اما پس از ساخته‌شدن قابل تغییر
+          نیست.
+        </p>
+        <pre><code>point = (10, 20)
+print(point[0])   # 10
+
+single = (10,)    # تاپل تک‌عضوی
+not_tuple = (10)  # یک عدد int است</code></pre>
+        <p>
+          متدهای رایج Tuple: <code>count()</code> و <code>index()</code>. چون
+          immutable است، متدهایی مثل append ندارد.
+        </p>
+        <h3>Set</h3>
+        <p>
+          مجموعه‌ای از اعضای یکتا است. ترتیب قابل اتکا و اندیس‌گذاری ندارد. اعضا
+          باید hashable باشند.
+        </p>
+        <pre><code>numbers = {1, 2, 2, 3}
+print(numbers)  # {1, 2, 3}؛ ترتیب نمایش ممکن است متفاوت باشد
+
+empty_set = set()  # {} یک دیکشنری خالی است
+numbers.add(4)
+numbers.discard(9) # اگر 9 نباشد خطا نمی‌دهد</code></pre>
+        <table>
+          <tr>
+            <th>عملیات</th>
+            <th>نماد</th>
+            <th>معنی</th>
+          </tr>
+          <tr>
+            <td>Union</td>
+            <td><code>A | B</code></td>
+            <td>اعضای هر دو مجموعه</td>
+          </tr>
+          <tr>
+            <td>Intersection</td>
+            <td><code>A &amp; B</code></td>
+            <td>اعضای مشترک</td>
+          </tr>
+          <tr>
+            <td>Difference</td>
+            <td><code>A - B</code></td>
+            <td>اعضای A که در B نیستند</td>
+          </tr>
+          <tr>
+            <td>Symmetric Difference</td>
+            <td><code>A ^ B</code></td>
+            <td>اعضایی که فقط در یکی از دو مجموعه‌اند</td>
+          </tr>
+        </table>
+        <p>
+          <code>remove(x)</code> اگر عضو نباشد خطا می‌دهد؛
+          <code>discard(x)</code> خطا نمی‌دهد. <code>pop()</code> یک عضو دلخواه
+          را حذف و برمی‌گرداند.
+        </p>
+      </section>
+
+      <section class="card" id="dict">
+        <h2>۴. Dictionary</h2>
+        <p>
+          دیکشنری داده‌ها را به شکل جفت‌های key-value نگه می‌دارد. کلیدها یکتا و
+          hashable هستند؛ مقدارها می‌توانند تکراری باشند.
+        </p>
+        <pre><code>user = {
+    "name": "Ali",
+    "age": 22
+}
+
+print(user["name"])       # Ali
+print(user.get("email"))  # None؛ اگر کلید نباشد
+
+user["age"] = 23          # تغییر مقدار
+user["city"] = "Tehran"   # افزودن کلید جدید
+user.update({"active": True})</code></pre>
+        <h3>تفاوت get و براکت</h3>
+        <ul>
+          <li>
+            <code>user["email"]</code> اگر کلید وجود نداشته باشد
+            <code>KeyError</code> می‌دهد.
+          </li>
+          <li>
+            <code>user.get("email")</code> در صورت نبودن کلید، پیش‌فرض
+            <code>None</code> را می‌دهد؛ می‌توان مقدار پیش‌فرض دیگری هم تعیین
+            کرد.
+          </li>
+        </ul>
+        <h3>حذف و پیمایش</h3>
+        <pre><code>user.pop("age")       # حذف و برگرداندن مقدار age
+del user["name"]      # حذف کلید
+user.clear()          # خالی‌کردن دیکشنری
+
+for key in user:
+    print(key)
+
+for value in user.values():
+    print(value)
+
+for key, value in user.items():
+    print(key, value)</code></pre>
+        <p>
+          دیکشنری تو در تو (Nested Dictionary) برای داده‌های ساختاریافته مثل
+          پروفایل کاربران یا پاسخ API کاربرد دارد.
+        </p>
+      </section>
+
+      <section class="card" id="compare">
+        <h2>۵. تفاوت == و is</h2>
+        <p>
+          <code>==</code> بررسی می‌کند دو مقدار برابرند یا نه.
+          <code>is</code> بررسی می‌کند دو ارجاع دقیقاً به یک شیء واحد اشاره
+          می‌کنند یا نه.
+        </p>
+        <pre><code>a = [1, 2, 3]
+b = [1, 2, 3]
+
+print(a == b)  # True؛ محتوا برابر است
+print(a is b)  # False؛ دو لیست جدا هستند
+
+c = a
+print(a is c)  # True؛ هر دو به همان شیء اشاره دارند</code></pre>
+        <div class="note">
+          برای بررسی None معمولاً از <code>if value is None:</code> استفاده
+          می‌کنیم، نه مقایسه با ==.
+        </div>
+      </section>
+
+      <section class="card" id="comprehension">
+        <h2>۶. List Comprehension</h2>
+        <p>
+          روش کوتاه ساخت لیست از روی یک iterable، معمولاً همراه با تبدیل یا
+          فیلترکردن اعضا.
+        </p>
+        <pre><code># شکل پایه
+squares = [x * x for x in range(5)]
+# [0, 1, 4, 9, 16]
+
+# فیلترکردن با if
+evens = [x for x in range(10) if x % 2 == 0]
+
+# if/else برای تبدیل شرطی
+labels = ["even" if x % 2 == 0 else "odd"
+          for x in range(5)]</code></pre>
+        <p>
+          ترتیب نوشتن شرط در حالت if/else با حالت فیلتر فرق دارد: عبارت if/else
+          قبل از for می‌آید؛ فیلتر if بعد از for قرار می‌گیرد.
+        </p>
+      </section>
+
+      <section class="card" id="lambda">
+        <h2>۷. Lambda، map و filter</h2>
+        <p>
+          Lambda تابعی کوچک و بدون نام است که یک expression دارد و نتیجه همان
+          expression را برمی‌گرداند.
+        </p>
+        <pre><code>add = lambda a, b: a + b
+print(add(2, 3))  # 5</code></pre>
+        <h3>map</h3>
+        <p>یک تابع را روی تمام اعضای iterable اعمال می‌کند.</p>
+        <pre><code>numbers = [1, 2, 3]
+result = list(map(lambda x: x * 2, numbers))
+# [2, 4, 6]</code></pre>
+        <h3>filter</h3>
+        <p>فقط اعضایی را نگه می‌دارد که شرط برایشان True باشد.</p>
+        <pre><code>numbers = [1, 2, 3, 4, 5]
+result = list(filter(lambda x: x % 2 == 0, numbers))
+# [2, 4]</code></pre>
+        <h3>مرتب‌سازی با key</h3>
+        <pre><code>users = [
+    {"name": "Ali", "age": 25},
+    {"name": "Sara", "age": 20}
+]
+users_sorted = sorted(users, key=lambda user: user["age"])</code></pre>
+        <div class="note">
+          <b>یادآوری:</b> map یعنی تبدیل همه اعضا؛ filter یعنی انتخاب بعضی اعضا
+          بر اساس شرط.
+        </div>
+      </section>
+
+      <section class="card" id="functions">
+        <h2>۸. Functions (توابع)</h2>
+        <p>
+          تابع یک بخش قابل استفاده مجدد از کد است که برای انجام یک کار مشخص
+          تعریف می‌کنیم.
+        </p>
+        <pre><code>def add(a, b):
+    result = a + b
+    return result
+
+answer = add(3, 4)
+print(answer)  # 7</code></pre>
+        <ul>
+          <li>
+            <b>Parameter:</b> نام متغیری که در تعریف تابع می‌آید؛ مثل
+            <code>a</code> و <code>b</code>.
+          </li>
+          <li>
+            <b>Argument:</b> مقدار واقعی که هنگام فراخوانی ارسال می‌کنیم؛ مثل
+            <code>3</code> و <code>4</code>.
+          </li>
+        </ul>
+        <h3>print در برابر return</h3>
+        <p>
+          <code>print()</code> فقط چیزی را نمایش می‌دهد؛
+          <code>return</code> مقدار را به محل فراخوانی برمی‌گرداند تا بتوان از
+          آن در ادامه برنامه استفاده کرد.
+        </p>
+        <pre><code>def show():
+    print("Hello")
+
+def give_value():
+    return "Hello"
+
+x = show()       # Hello چاپ می‌شود؛ x برابر None است
+y = give_value() # y برابر "Hello" است</code></pre>
+        <div class="warn">
+          اگر تابع به return نرسد، مقدار بازگشتی پیش‌فرض آن
+          <code>None</code> است. اجرای تابع نیز با رسیدن به return تمام می‌شود.
+        </div>
+      </section>
+
+      <section class="card" id="args">
+        <h2>۹. *args و **kwargs</h2>
+        <p>برای نوشتن تابعی که تعداد متغیری آرگومان بپذیرد استفاده می‌شوند.</p>
+        <pre><code>def demo(*args, **kwargs):
+    print(args)
+    print(kwargs)
+
+demo(10, 20, name="Ali", active=True)
+
+# args   -> (10, 20)؛ یک tuple
+# kwargs -> {'name': 'Ali', 'active': True}؛ یک dict</code></pre>
+        <ul>
+          <li>
+            <code>*args</code> آرگومان‌های موقعیتی اضافه را در یک tuple جمع
+            می‌کند.
+          </li>
+          <li>
+            <code>**kwargs</code> آرگومان‌های نام‌دار اضافه را در یک dictionary
+            جمع می‌کند.
+          </li>
+          <li>
+            اسم‌های args و kwargs قرارداد رایج‌اند؛ خود علامت‌های * و ** مهم
+            هستند.
+          </li>
+        </ul>
+      </section>
+
+      <section class="card" id="oop">
+        <h2>۱۰. برنامه‌نویسی شی‌گرا (OOP)</h2>
+        <p>
+          در OOP برنامه را با کلاس‌ها و اشیاء سازمان‌دهی می‌کنیم. کلاس الگو است
+          و شیء نمونه‌ای ساخته‌شده از آن الگو است.
+        </p>
+        <h3>Class و Object</h3>
+        <pre><code>class Car:
+    def __init__(self, brand):
+        self.brand = brand
+
+    def drive(self):
+        print("Car is moving")
+
+car = Car("Toyota")
+print(car.brand)  # Toyota
+car.drive()</code></pre>
+        <ul>
+          <li><code>class</code> برای تعریف کلاس است.</li>
+          <li><code>__init__</code> هنگام مقداردهی اولیه شیء اجرا می‌شود.</li>
+          <li>
+            <code>self</code> به نمونه فعلی اشاره می‌کند؛ پایتون آن را هنگام
+            فراخوانی متد نمونه به‌طور خودکار ارسال می‌کند.
+          </li>
+          <li>
+            <b>Attribute</b> ویژگی/داده شیء و <b>Method</b> تابع تعریف‌شده در
+            کلاس است.
+          </li>
+        </ul>
+        <h3>Encapsulation (کپسوله‌سازی)</h3>
+        <p>
+          یعنی داده و رفتار مرتبط را در کلاس کنار هم قرار دهیم و برای دسترسی یا
+          تغییر داده‌ها مسیر کنترل‌شده تعریف کنیم.
+        </p>
+        <pre><code>class BankAccount:
+    def __init__(self, balance):
+        self.__balance = balance
+
+    @property
+    def balance(self):
+        return self.__balance
+
+    @balance.setter
+    def balance(self, value):
+        if value >= 0:
+            self.__balance = value
+        else:
+            print("Invalid balance!")
+
+account = BankAccount(1000)
+print(account.balance)  # getter اجرا می‌شود
+account.balance = 500   # setter اجرا می‌شود
+account.balance = -10   # شرط مانع ثبت مقدار می‌شود</code></pre>
+        <div class="note">
+          <b>نکته کلیدی Property:</b> <code>@property</code> باعث می‌شود هنگام
+          خواندن <code>account.balance</code> تابع getter اجرا شود؛
+          <code>@balance.setter</code> باعث می‌شود هنگام انتساب
+          <code>account.balance = value</code> تابع setter خودکار اجرا شود. خود
+          property شرط اعتبارسنجی نیست؛ شرط داخل setter منطق کنترل مقدار است.
+        </div>
+        <ul>
+          <li>نامی بدون زیرخط معمولاً public است.</li>
+          <li>
+            یک زیرخط مثل <code>_balance</code> قراردادِ داخلی/محافظت‌شده است، نه
+            محدودیت اجباری زبان.
+          </li>
+          <li>
+            دو زیرخط مثل <code>__balance</code> باعث name mangling می‌شود؛ امنیت
+            کامل ایجاد نمی‌کند.
+          </li>
+        </ul>
+        <h3>Inheritance (وراثت)</h3>
+        <p>
+          کلاس فرزند می‌تواند ویژگی‌ها و متدهای کلاس والد را به ارث ببرد و
+          امکانات تازه‌ای اضافه کند.
+        </p>
+        <pre><code>class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def eat(self):
+        print("Eating")
+
+class Dog(Animal):
+    def bark(self):
+        print("Woof!")
+
+dog = Dog("Max")
+print(dog.name)  # از والد به ارث رسیده
+dog.eat()        # متد والد
+dog.bark()       # متد مخصوص فرزند</code></pre>
+        <p>
+          <b>Parent Class</b> کلاس والد و <b>Child Class</b> کلاس فرزند است.
+        </p>
+        <h3>super()</h3>
+        <p>
+          <code>super()</code> دسترسی به پیاده‌سازی متد بعدی در زنجیره وراثت را
+          فراهم می‌کند. در مثال ساده، برای اجرای سازنده والد از آن استفاده
+          می‌کنیم.
+        </p>
+        <pre><code>class Person:
+    def __init__(self, name):
+        self.name = name
+
+class Student(Person):
+    def __init__(self, name, major):
+        super().__init__(name)  # اجرای سازنده والد
+        self.major = major
+
+student = Student("Ali", "Computer Science")
+print(student.name)   # Ali
+print(student.major)  # Computer Science</code></pre>
+        <div class="note">
+          وقتی برای کلاس فرزند خودمان <code>__init__</code> تعریف می‌کنیم،
+          سازنده والد خودکار اجرا نمی‌شود. اگر به مقداردهی والد نیاز داریم، آن
+          را با <code>super().__init__(...)</code> فراخوانی می‌کنیم.
+        </div>
+        <h3>Method Overriding</h3>
+        <p>
+          یعنی کلاس فرزند متدی با همان نام متد والد تعریف کند تا رفتار موردنظر
+          خودش اجرا شود.
+        </p>
+        <pre><code>class Animal:
+    def sound(self):
+        print("Some sound")
+
+class Dog(Animal):
+    def sound(self):
+        print("Woof!")
+
+Dog().sound()  # Woof!</code></pre>
+        <h3>Polymorphism (چندریختی)</h3>
+        <p>
+          یک فراخوانی یا رابط مشترک می‌تواند برای اشیای مختلف رفتار متفاوتی
+          داشته باشد. در پایتون برای این کار الزاماً به وراثت نیاز نیست؛ کافی
+          است اشیاء رفتار/متد مورد انتظار را فراهم کنند.
+        </p>
+        <pre><code>class Dog:
+    def sound(self):
+        print("Woof!")
+
+class Cat:
+    def sound(self):
+        print("Meow!")
+
+def make_sound(animal):
+    animal.sound()
+
+make_sound(Dog())  # Woof!
+make_sound(Cat())  # Meow!</code></pre>
+        <h3>تفاوت چهار مفهوم اصلی OOP</h3>
+        <table>
+          <tr>
+            <th>مفهوم</th>
+            <th>خلاصه</th>
+          </tr>
+          <tr>
+            <td>Encapsulation</td>
+            <td>سازمان‌دهی داده و متد و کنترل دسترسی به داده‌ها</td>
+          </tr>
+          <tr>
+            <td>Inheritance</td>
+            <td>به ارث بردن قابلیت‌های کلاس والد</td>
+          </tr>
+          <tr>
+            <td>Polymorphism</td>
+            <td>رفتارهای متفاوت از طریق یک رابط یا فراخوانی مشترک</td>
+          </tr>
+          <tr>
+            <td>Abstraction</td>
+            <td>
+              نمایش بخش‌های ضروری و پنهان‌کردن جزئیات پیاده‌سازی؛ هنوز باید
+              مطالعه شود
+            </td>
+          </tr>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>۱۱. چک‌لیست مرور سریع مصاحبه</h2>
+        <ul>
+          <li>تفاوت List، Tuple و Set را با مثال توضیح بدهم.</li>
+          <li>
+            تفاوت <code>append</code> و <code>extend</code> و نیز
+            <code>remove</code> و <code>pop</code> را بدانم.
+          </li>
+          <li>تفاوت <code>==</code> و <code>is</code> را توضیح بدهم.</li>
+          <li>بتوانم یک List Comprehension بنویسم.</li>
+          <li>تفاوت map و filter را بدانم.</li>
+          <li>تفاوت print و return را توضیح بدهم.</li>
+          <li>بدانم *args یک tuple و **kwargs یک dict می‌سازد.</li>
+          <li>Class، Object، self و __init__ را توضیح بدهم.</li>
+          <li>کاربرد property و setter را با مثال شرح بدهم.</li>
+          <li>بتوانم وراثت، overriding و super() را توضیح بدهم.</li>
+          <li>Polymorphism را با یک تابع مشترک و دو شیء متفاوت نشان بدهم.</li>
+        </ul>
+        <div class="warn">
+          <b>موضوع بعدی در مسیر یادگیری:</b> Abstraction، سپس موضوعات تکمیلی OOP
+          مانند class/static methods، class attributes، انواع وراثت، MRO، dunder
+          methods و Composition.
+        </div>
+      </section>
+
+      <section class="card" id="python-continuation">
+        <h2>۱۲. ادامه پایتون: مدیریت خطا (Exception Handling)</h2>
+        <p>وقتی برنامه با مشکلی روبه‌رو می‌شود، به‌جای اینکه ناگهانی متوقف شود، می‌توانیم خطا را مدیریت کنیم.</p>
+        <pre><code>try:
+    age = int(input("Age: "))
+except ValueError:
+    print("لطفاً عدد وارد کن")
+else:
+    print("سن:", age)
+finally:
+    print("این بخش در هر صورت اجرا می‌شود")</code></pre>
+        <ul>
+          <li><code>try</code>: کدی که احتمال خطا دارد.</li>
+          <li><code>except</code>: واکنش به خطای مشخص.</li>
+          <li><code>else</code>: فقط وقتی اجرا می‌شود که در try خطایی رخ نداده باشد.</li>
+          <li><code>finally</code>: در هر صورت اجرا می‌شود؛ معمولاً برای آزادسازی منابع.</li>
+          <li><code>raise</code>: برای ایجاد عمدی یک خطا.</li>
+        </ul>
+        <div class="note"><b>نکته مصاحبه:</b> بهتر است خطای مشخص مثل <code>ValueError</code> را بگیریم، نه اینکه همیشه از <code>except:</code> عمومی استفاده کنیم.</div>
+        <pre><code>def set_age(age):
+    if age &lt; 0:
+        raise ValueError("سن نمی‌تواند منفی باشد")
+    return age</code></pre>
+      </section>
+
+      <section class="card" id="files">
+        <h2>۱۳. خواندن و نوشتن فایل‌ها (File Handling)</h2>
+        <p>برای ذخیره یا خواندن اطلاعات از فایل از <code>open()</code> استفاده می‌کنیم.</p>
+        <table><tr><th>حالت</th><th>کاربرد</th></tr><tr><td><code>r</code></td><td>خواندن فایل موجود</td></tr><tr><td><code>w</code></td><td>نوشتن؛ محتوای قبلی را پاک می‌کند</td></tr><tr><td><code>a</code></td><td>اضافه‌کردن به انتهای فایل</td></tr><tr><td><code>x</code></td><td>ساخت فایل جدید؛ اگر وجود داشته باشد خطا می‌دهد</td></tr></table>
+        <pre><code># روش پیشنهادی: with فایل را خودکار می‌بندد
+with open("notes.txt", "w", encoding="utf-8") as file:
+    file.write("سلام پایتون")
+
+with open("notes.txt", "r", encoding="utf-8") as file:
+    content = file.read()
+    print(content)</code></pre>
+        <ul><li><code>read()</code>: کل محتوا را می‌خواند.</li><li><code>readline()</code>: یک خط را می‌خواند.</li><li><code>readlines()</code>: خطوط را در قالب یک لیست برمی‌گرداند.</li><li><code>write()</code>: متن را می‌نویسد.</li></ul>
+        <div class="note">از <code>with open(...)</code> استفاده کن تا فایل حتی در صورت رخ‌دادن خطا هم درست بسته شود.</div>
+      </section>
+
+      <section class="card" id="json-csv">
+        <h2>۱۴. کار با JSON و CSV</h2>
+        <div class="grid"><div class="mini"><b>JSON</b><p>برای تبادل داده ساختاریافته؛ شبیه دیکشنری و لیست پایتون.</p></div><div class="mini"><b>CSV</b><p>برای داده‌های جدولی؛ ردیف و ستون، مثل فایل اکسل ساده.</p></div></div>
+        <h3>JSON</h3>
+        <pre><code>import json
+
+user = {"name": "Ali", "age": 22}
+
+# تبدیل dict پایتون به رشته JSON
+text = json.dumps(user, ensure_ascii=False)
+
+# تبدیل رشته JSON به داده پایتون
+data = json.loads(text)
+
+# کار با فایل:
+with open("user.json", "w", encoding="utf-8") as f:
+    json.dump(user, f, ensure_ascii=False, indent=2)
+
+with open("user.json", encoding="utf-8") as f:
+    loaded_user = json.load(f)</code></pre>
+        <p><code>dumps/loads</code> با رشته کار می‌کنند؛ <code>dump/load</code> با فایل.</p>
+        <h3>CSV</h3>
+        <pre><code>import csv
+
+with open("users.csv", newline="", encoding="utf-8") as f:
+    reader = csv.DictReader(f)
+    for row in reader:
+        print(row["name"])
+
+with open("users.csv", "w", newline="", encoding="utf-8") as f:
+    writer = csv.writer(f)
+    writer.writerow(["name", "age"])
+    writer.writerow(["Ali", 22])</code></pre>
+        <div class="note">در پروژه‌های تحلیل داده، <code>pandas.read_csv("file.csv")</code> هم روش رایجی برای خواندن CSV در قالب DataFrame است.</div>
+      </section>
+
+      <section class="card" id="requests">
+        <h2>۱۵. ارتباط با API با کتابخانه Requests</h2>
+        <p>درخواست HTTP راهی است که برنامه ما با یک سرور یا API ارتباط برقرار می‌کند.</p>
+        <table><tr><th>متد</th><th>معنی ساده</th></tr><tr><td><code>GET</code></td><td>گرفتن اطلاعات</td></tr><tr><td><code>POST</code></td><td>فرستادن/ایجاد اطلاعات</td></tr><tr><td><code>PUT</code></td><td>به‌روزرسانی یک منبع</td></tr><tr><td><code>DELETE</code></td><td>حذف یک منبع</td></tr></table>
+        <pre><code>import requests
+
+response = requests.get(
+    "https://api.example.com/users",
+    params={"page": 1},
+    timeout=10
+)
+response.raise_for_status()  # اگر پاسخ خطای HTTP باشد، خطا ایجاد می‌کند
+users = response.json()
+print(response.status_code)
+print(users)</code></pre>
+        <ul><li><code>status_code</code>: کد وضعیت پاسخ، مثل 200 یا 404.</li><li><code>json()</code>: بدنه پاسخ را به داده پایتون تبدیل می‌کند.</li><li><code>params</code>: پارامترهای Query String.</li><li><code>headers</code>: اطلاعات تکمیلی درخواست، گاهی شامل توکن احراز هویت.</li><li><code>timeout</code>: محدودکردن زمان انتظار.</li></ul>
+        <div class="warn">کلید API و رمز را داخل کد عمومی ننویس؛ از متغیر محیطی استفاده کن.</div>
+      </section>
+
+      <section class="card" id="os-env">
+        <h2>۱۶. ماژول OS و متغیرهای محیطی</h2>
+        <p>ماژول <code>os</code> برای تعامل با سیستم‌عامل و مسیرهاست؛ متغیر محیطی هم راهی برای نگهداری تنظیمات خارج از کد است.</p>
+        <pre><code>import os
+
+print(os.getcwd())                 # مسیر فعلی
+print(os.listdir())                # فایل‌های پوشه
+os.makedirs("data", exist_ok=True)
+print(os.path.exists("data"))
+
+api_key = os.getenv("API_KEY")    # خواندن متغیر محیطی</code></pre>
+        <p>در توسعه محلی می‌توان از فایل <code>.env</code> و کتابخانه <code>python-dotenv</code> استفاده کرد:</p>
+        <pre><code>from dotenv import load_dotenv
+import os
+
+load_dotenv()
+API_KEY = os.getenv("API_KEY")</code></pre>
+        <div class="note">فایل <code>.env</code> را معمولاً در <code>.gitignore</code> قرار بده تا اطلاعات محرمانه وارد Git نشوند.</div>
+      </section>
+
+      <section class="card" id="venv">
+        <h2>۱۷. محیط مجازی و pip</h2>
+        <p>محیط مجازی برای هر پروژه یک فضای جدا برای نصب کتابخانه‌ها ایجاد می‌کند تا وابستگی پروژه‌ها با هم قاطی نشوند.</p>
+        <pre><code># ساخت محیط مجازی
+python -m venv .venv
+
+# فعال‌سازی در Windows PowerShell
+.venv\Scripts\Activate.ps1
+
+# نصب کتابخانه
+python -m pip install requests
+
+# ذخیره فهرست وابستگی‌ها
+python -m pip freeze &gt; requirements.txt
+
+# نصب وابستگی‌های پروژه روی سیستم دیگر
+python -m pip install -r requirements.txt</code></pre>
+        <div class="note"><code>pip</code> ابزار نصب و مدیریت پکیج‌های پایتون است؛ <code>venv</code> محیط مستقل هر پروژه را می‌سازد.</div>
+      </section>
+
+      <section class="card" id="async">
+        <h2>۱۸. Async و Await</h2>
+        <p><b>ایده اصلی:</b> وقتی یک کار منتظر پاسخ شبکه، فایل یا سرویس دیگری است، برنامه می‌تواند در این فاصله سراغ کار آماده دیگری برود.</p>
+        <svg viewBox="0 0 760 230" role="img" aria-label="مقایسه اجرای ترتیبی و ناهمگام" style="width:100%;height:auto;background:#faf9fd;border-radius:12px">
+          <text x="700" y="28" text-anchor="end" font-size="16" fill="#39266b">اجرای ترتیبی</text>
+          <rect x="40" y="45" width="250" height="42" rx="8" fill="#d9ccff"/><text x="165" y="72" text-anchor="middle" font-size="14" fill="#211d32">کار A + انتظار شبکه</text>
+          <rect x="300" y="45" width="250" height="42" rx="8" fill="#bfe9d6"/><text x="425" y="72" text-anchor="middle" font-size="14" fill="#211d32">کار B</text>
+          <text x="700" y="132" text-anchor="end" font-size="16" fill="#39266b">اجرای async</text>
+          <rect x="40" y="150" width="105" height="42" rx="8" fill="#d9ccff"/><text x="92" y="177" text-anchor="middle" font-size="13" fill="#211d32">شروع A</text>
+          <rect x="155" y="150" width="250" height="42" rx="8" fill="#bfe9d6"/><text x="280" y="177" text-anchor="middle" font-size="13" fill="#211d32">در زمان انتظار A، کار B</text>
+          <rect x="415" y="150" width="105" height="42" rx="8" fill="#d9ccff"/><text x="467" y="177" text-anchor="middle" font-size="13" fill="#211d32">ادامه A</text>
+          <text x="700" y="215" text-anchor="end" font-size="11" fill="#716b83">شمای مفهومی؛ مقیاس زمانی دقیق نیست</text>
+        </svg>
+        <pre><code>import asyncio
+
+async def download_data():
+    print("شروع دریافت")
+    await asyncio.sleep(2)  # شبیه‌سازی انتظار شبکه
+    print("دریافت تمام شد")
+
+async def main():
+    await asyncio.gather(
+        download_data(),
+        download_data()
+    )
+
+asyncio.run(main())</code></pre>
+        <ul><li><code>async def</code>: تابعی تعریف می‌کند که coroutine برمی‌گرداند.</li><li><code>await</code>: اجرای coroutine فعلی را تا آماده‌شدن نتیجه معلق می‌کند و فرصت اجرای کارهای دیگر را می‌دهد.</li><li><code>asyncio.run()</code>: اجرای نقطه شروع برنامه async.</li><li><code>asyncio.gather()</code>: چند کار async را با هم اجرا و نتایجشان را جمع می‌کند.</li></ul>
+        <div class="warn">Async به معنی سریع‌ترشدن همه کدها نیست؛ بیشتر برای کارهای انتظارمحور (I/O-bound) مفید است، نه لزوماً محاسبات سنگین CPU.</div>
+      </section>
+
+      <section class="card" id="decorators">
+        <h2>۱۹. Decorator (دکوراتور)</h2>
+        <p>دکوراتور تابعی است که یک تابع دیگر را می‌گیرد و بدون تغییر مستقیم کد اصلی، رفتاری به آن اضافه می‌کند.</p>
+        <pre><code>def my_decorator(func):
+    def wrapper(*args, **kwargs):
+        print("قبل از اجرای تابع")
+        result = func(*args, **kwargs)
+        print("بعد از اجرای تابع")
+        return result
+    return wrapper
+
+@my_decorator
+def say_hello(name):
+    print("Hello", name)
+
+say_hello("Ali")</code></pre>
+        <p>نوشتن <code>@my_decorator</code> تقریباً معادل این است: <code>say_hello = my_decorator(say_hello)</code>.</p>
+        <div class="note">کاربردهای رایج: ثبت لاگ، زمان‌سنجی، احراز هویت و کنترل دسترسی. در دکوراتورهای عمومی، <code>*args</code> و <code>**kwargs</code> کمک می‌کنند ورودی‌های تابع اصلی حفظ شوند.</div>
+      </section>
+
+      <section class="card" id="ml-intro">
+        <h2>۲۰. شروع هوش مصنوعی و یادگیری ماشین</h2>
+        <h3>AI، ML و DL چه رابطه‌ای دارند؟</h3>
+        <svg viewBox="0 0 720 250" role="img" aria-label="رابطه هوش مصنوعی، یادگیری ماشین و یادگیری عمیق" style="width:100%;height:auto;background:#faf9fd;border-radius:12px">
+          <rect x="40" y="25" width="640" height="200" rx="22" fill="#e9e2ff" stroke="#7650d8" stroke-width="2"/><text x="650" y="55" text-anchor="end" font-size="19" fill="#39266b" font-weight="bold">هوش مصنوعی (AI)</text>
+          <rect x="115" y="75" width="490" height="125" rx="20" fill="#d5c8ff" stroke="#7650d8" stroke-width="2"/><text x="575" y="105" text-anchor="end" font-size="17" fill="#39266b">یادگیری ماشین (ML)</text>
+          <rect x="220" y="125" width="280" height="55" rx="15" fill="#bfe9d6" stroke="#16865b" stroke-width="2"/><text x="360" y="159" text-anchor="middle" font-size="17" fill="#155c42" font-weight="bold">یادگیری عمیق (DL)</text>
+        </svg>
+        <ul><li><b>AI:</b> حوزه ساخت سیستم‌هایی که کارهای هوشمندانه انجام می‌دهند؛ بعضی سیستم‌ها قانون‌محورند و لزوماً از داده یاد نمی‌گیرند.</li><li><b>ML:</b> زیرمجموعه AI؛ مدل از داده الگو یاد می‌گیرد تا پیش‌بینی یا تصمیم انجام دهد.</li><li><b>DL:</b> زیرمجموعه ML؛ از شبکه‌های عصبی چندلایه برای یادگیری الگوهای پیچیده استفاده می‌کند.</li></ul>
+        <h3>سه نوع اصلی یادگیری ماشین</h3>
+        <div class="grid"><div class="mini"><b>Supervised Learning</b><p>داده همراه پاسخ درست داریم؛ مثل ایمیل + برچسب اسپم/غیراسپم.</p></div><div class="mini"><b>Unsupervised Learning</b><p>پاسخ از پیش نداریم؛ مدل خودش گروه‌ها یا ساختارها را پیدا می‌کند.</p></div><div class="mini"><b>Reinforcement Learning</b><p>عامل با آزمون و خطا و دریافت پاداش/جریمه یاد می‌گیرد.</p></div></div>
+        <h3>Classification و Regression</h3>
+        <table><tr><th>Classification</th><th>Regression</th></tr><tr><td>پیش‌بینی دسته یا کلاس؛ مثل بیمار/سالم</td><td>پیش‌بینی عدد؛ مثل قیمت خانه</td></tr></table>
+        <h3>سه نوع هوش مصنوعی از نظر توانایی</h3>
+        <ul><li><b>ANI:</b> هوش مصنوعی محدود؛ برای وظیفه یا مجموعه‌ای از وظایف مشخص، نمونه رایج سیستم‌های امروزی.</li><li><b>AGI:</b> هوش عمومی در سطح گسترده انسانی؛ هنوز به‌عنوان یک سیستم محقق‌شده در دسترس نیست.</li><li><b>ASI:</b> ابرهوش؛ مفهوم فرضی با توانایی فراتر از انسان.</li></ul>
+      </section>
+
+      <section class="card" id="ml-data">
+        <h2>۲۱. داده، ویژگی، برچسب و تقسیم داده</h2>
+        <ul><li><b>Dataset:</b> مجموعه داده‌ای که برای آموزش یا ارزیابی استفاده می‌کنیم.</li><li><b>Feature (X):</b> ورودی‌ها یا ویژگی‌هایی که مدل از آن‌ها یاد می‌گیرد.</li><li><b>Label (y):</b> پاسخ هدفی که می‌خواهیم مدل پیش‌بینی کند.</li><li><b>Training set:</b> داده‌ای که مدل با آن آموزش می‌بیند.</li><li><b>Test set:</b> داده کنارگذاشته‌شده برای ارزیابی نهایی روی نمونه‌های ندیده.</li></ul>
+        <svg viewBox="0 0 720 145" role="img" aria-label="تقسیم داده به آموزش و آزمون" style="width:100%;height:auto;background:#faf9fd;border-radius:12px">
+          <rect x="35" y="35" width="650" height="65" rx="12" fill="#e9e2ff"/><rect x="35" y="35" width="520" height="65" rx="12" fill="#bfe9d6"/><text x="295" y="75" text-anchor="middle" font-size="18" fill="#155c42">۸۰٪ آموزش</text><text x="620" y="75" text-anchor="middle" font-size="16" fill="#39266b">۲۰٪ آزمون</text><text x="360" y="125" text-anchor="middle" font-size="12" fill="#716b83">نمایش نمونه‌ای از test_size=0.2</text>
+        </svg>
+        <pre><code>from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.2,
+    random_state=42
+)</code></pre>
+        <p><code>test_size=0.2</code> یعنی ۲۰٪ داده برای آزمون کنار گذاشته شود. <code>random_state</code> باعث می‌شود تقسیم تصادفی در اجراهای تکراری قابل بازتولید باشد؛ عدد ۴۲ عدد جادویی نیست.</p>
+      </section>
+
+      <section class="card" id="algorithms">
+        <h2>۲۲. الگوریتم‌های مهم ML که نام بردیم</h2>
+        <table><tr><th>الگوریتم</th><th>ایده خیلی خلاصه</th></tr>
+          <tr><td>Linear Regression</td><td>پیش‌بینی عدد با رابطه خطی</td></tr><tr><td>Logistic Regression</td><td>مدل رایج برای دسته‌بندی؛ خروجی احتمال کلاس</td></tr><tr><td>Decision Tree</td><td>تصمیم‌گیری با پرسش‌های شاخه‌ای</td></tr><tr><td>Random Forest</td><td>ترکیب چند درخت تصمیم</td></tr><tr><td>KNN</td><td>نگاه به نزدیک‌ترین نمونه‌ها</td></tr><tr><td>Naive Bayes</td><td>دسته‌بندی بر پایه قضیه بیز با فرض استقلال شرطی ویژگی‌ها</td></tr><tr><td>K-Means</td><td>گروه‌بندی داده‌ها به K خوشه</td></tr><tr><td>SVM</td><td>پیداکردن مرز جداساز با حاشیه مناسب</td></tr></table>
+      </section>
+
+      <section class="card" id="preprocessing">
+        <h2>۲۳. آماده‌سازی داده (Data Preprocessing)</h2>
+        <p>قبل از آموزش، داده‌ها را بررسی و آماده می‌کنیم تا مدل ورودی قابل‌استفاده‌تری بگیرد.</p>
+        <div class="grid"><div class="mini"><b>Missing Values</b><p>مقادیر خالی را حذف یا با روش مناسب پر می‌کنیم.</p></div><div class="mini"><b>Duplicates</b><p>ردیف‌های تکراری را بررسی می‌کنیم.</p></div><div class="mini"><b>Outliers</b><p>مقادیر بسیار دور از بقیه را بررسی می‌کنیم؛ هر مقدار دورافتاده الزاماً اشتباه نیست.</p></div><div class="mini"><b>Encoding</b><p>تبدیل دسته‌های متنی به نمایش عددی.</p></div><div class="mini"><b>Scaling</b><p>هم‌مقیاس‌کردن ویژگی‌های عددی در صورت نیاز.</p></div></div>
+        <h3>Encoding</h3>
+        <ul><li><b>Label Encoding:</b> اختصاص عدد به هر دسته؛ برای بعضی ویژگی‌های ترتیبی مناسب است، اما ممکن است ترتیب ساختگی ایجاد کند.</li><li><b>One-Hot Encoding:</b> ساخت ستون جداگانه برای هر دسته؛ معمولاً برای دسته‌های بدون ترتیب مناسب‌تر است.</li></ul>
+        <h3>Outlier و روش IQR</h3>
+        <p><code>IQR = Q3 - Q1</code>. یک قاعده رایج، بررسی مقادیر کمتر از <code>Q1 - 1.5×IQR</code> یا بیشتر از <code>Q3 + 1.5×IQR</code> است. این قاعده علامت بررسی است، نه حکم قطعی حذف.</p>
+        <h3>Normalization در برابر Standardization</h3>
+        <table><tr><th>روش</th><th>کار</th><th>ابزار رایج</th></tr><tr><td>Normalization</td><td>اغلب تبدیل مقادیر به بازه‌ای مثل ۰ تا ۱</td><td><code>MinMaxScaler</code></td></tr><tr><td>Standardization</td><td>مرکزمحورکردن با میانگین ۰ و انحراف معیار ۱</td><td><code>StandardScaler</code></td></tr></table>
+        <div class="warn"><b>Data Leakage:</b> scaler را فقط روی داده آموزش fit کن؛ اگر قبل از جداسازی روی کل داده fit شود، اطلاعات test به فرایند آموزش نشت می‌کند.</div>
+        <pre><code>from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.neural_network import MLPClassifier
+
+model = make_pipeline(
+    StandardScaler(),
+    MLPClassifier(random_state=42)
+)
+model.fit(X_train, y_train)</code></pre>
+        <p>درخت‌های تصمیم و مدل‌های درختی معمولاً به scaling نیاز ندارند، اما مدل‌هایی مثل KNN، SVM و شبکه عصبی اغلب از آن سود می‌برند.</p>
+      </section>
+
+      <section class="card" id="overfitting">
+        <h2>۲۴. Overfitting، Underfitting و Cross Validation</h2>
+        <div class="grid"><div class="mini"><b>Underfitting</b><p>مدل بیش از حد ساده است و حتی الگوهای داده آموزش را خوب یاد نمی‌گیرد.</p></div><div class="mini"><b>Good Fit</b><p>مدل الگوی اصلی را یاد می‌گیرد و روی داده جدید هم عملکرد مناسبی دارد.</p></div><div class="mini"><b>Overfitting</b><p>مدل داده آموزش را بیش از حد حفظ می‌کند و روی داده جدید ضعیف می‌شود.</p></div></div>
+        <h3>راه‌های کاهش Overfitting</h3><ul><li>داده آموزشی بیشتر و متنوع‌تر، اگر در دسترس باشد.</li><li>مدل ساده‌تر یا محدودکردن پیچیدگی آن.</li><li>Regularization برای محدودکردن پیچیدگی مدل.</li><li>Early Stopping در مدل‌هایی که پشتیبانی می‌کنند.</li><li>Dropout در شبکه‌های عصبی.</li><li>استفاده از Cross Validation برای ارزیابی پایدارتر و انتخاب مدل/تنظیمات.</li></ul>
+        <h3>K-Fold Cross Validation</h3>
+        <svg viewBox="0 0 720 190" role="img" aria-label="پنج بخش در اعتبارسنجی متقاطع" style="width:100%;height:auto;background:#faf9fd;border-radius:12px">
+          <text x="680" y="25" text-anchor="end" font-size="15" fill="#39266b">مثال ۵-Fold: هر بار یک بخش اعتبارسنجی است</text>
+          <g font-size="13" text-anchor="middle"><rect x="35" y="45" width="125" height="45" rx="7" fill="#d9ccff"/><rect x="170" y="45" width="125" height="45" rx="7" fill="#bfe9d6"/><rect x="305" y="45" width="125" height="45" rx="7" fill="#bfe9d6"/><rect x="440" y="45" width="125" height="45" rx="7" fill="#bfe9d6"/><rect x="575" y="45" width="110" height="45" rx="7" fill="#bfe9d6"/><text x="97" y="73" fill="#39266b">Validation</text><text x="232" y="73" fill="#155c42">Train</text><text x="367" y="73" fill="#155c42">Train</text><text x="502" y="73" fill="#155c42">Train</text><text x="630" y="73" fill="#155c42">Train</text>
+          <rect x="35" y="105" width="125" height="45" rx="7" fill="#bfe9d6"/><rect x="170" y="105" width="125" height="45" rx="7" fill="#d9ccff"/><rect x="305" y="105" width="125" height="45" rx="7" fill="#bfe9d6"/><rect x="440" y="105" width="125" height="45" rx="7" fill="#bfe9d6"/><rect x="575" y="105" width="110" height="45" rx="7" fill="#bfe9d6"/><text x="97" y="133" fill="#155c42">Train</text><text x="232" y="133" fill="#39266b">Validation</text><text x="367" y="133" fill="#155c42">Train</text><text x="502" y="133" fill="#155c42">Train</text><text x="630" y="133" fill="#155c42">Train</text></g><text x="360" y="175" text-anchor="middle" font-size="11" fill="#716b83">در هر دور، جای بخش اعتبارسنجی عوض می‌شود؛ در نهایت معیارها میانگین‌گیری می‌شوند.</text>
+        </svg>
+        <p>در K-Fold داده به K بخش تقسیم می‌شود؛ هر بار یک بخش برای validation و بقیه برای training است. این فرایند K بار انجام می‌شود و نتایج با هم مقایسه/میانگین‌گیری می‌شوند.</p>
+        <div class="note">برای داده‌های سری زمانی، تقسیم تصادفی معمولاً مناسب نیست؛ باید ترتیب زمان حفظ شود.</div>
+      </section>
+
+      <section class="card" id="metrics">
+        <h2>۲۵. ارزیابی مدل و Confusion Matrix</h2>
+        <p>فرض کن مدل می‌خواهد تشخیص دهد فرد بیمار است یا سالم. کلاس مثبت را «بیمار» در نظر می‌گیریم.</p>
+        <table><tr><th></th><th>پیش‌بینی: بیمار</th><th>پیش‌بینی: سالم</th></tr><tr><th>واقعیت: بیمار</th><td style="background:#d9f3e6"><b>TP</b><br>بیمار را درست بیمار تشخیص داد</td><td style="background:#ffe8d7"><b>FN</b><br>بیمار را اشتباهاً سالم گفت</td></tr><tr><th>واقعیت: سالم</th><td style="background:#ffe8d7"><b>FP</b><br>سالم را اشتباهاً بیمار گفت</td><td style="background:#d9f3e6"><b>TN</b><br>سالم را درست سالم تشخیص داد</td></tr></table>
+        <ul><li><b>Accuracy:</b> از همه پیش‌بینی‌ها چندتا درست بوده؟ <code>(TP + TN) / Total</code></li><li><b>Precision:</b> از مواردی که مدل مثبت اعلام کرده، چندتا واقعاً مثبت بوده؟ <code>TP / (TP + FP)</code></li><li><b>Recall:</b> از تمام مثبت‌های واقعی، مدل چندتا را پیدا کرده؟ <code>TP / (TP + FN)</code></li><li><b>F1-score:</b> میانگین هارمونیک Precision و Recall؛ وقتی می‌خواهیم هر دو را در یک معیار ببینیم.</li></ul>
+        <div class="note"><b>یادآوری ساده:</b> Precision به پیش‌بینی‌های مثبت مدل نگاه می‌کند؛ Recall به مثبت‌های واقعی نگاه می‌کند.</div>
+        <pre><code>from sklearn.metrics import (
+    accuracy_score, precision_score,
+    recall_score, f1_score, confusion_matrix
+)
+
+print(accuracy_score(y_test, y_pred))
+print(precision_score(y_test, y_pred))
+print(recall_score(y_test, y_pred))
+print(f1_score(y_test, y_pred))
+print(confusion_matrix(y_test, y_pred))</code></pre>
+        <p>در مسئله دودسته‌ای با ترتیب برچسب‌های پیش‌فرض [0, 1]، ماتریس معمولاً به شکل <code>[[TN, FP], [FN, TP]]</code> است.</p>
+      </section>
+
+      <section class="card" id="neural-network">
+        <h2>۲۶. Neural Network (شبکه عصبی)</h2>
+        <p>شبکه عصبی مدلی در یادگیری عمیق است که از لایه‌هایی از واحدهای محاسباتی به نام Neuron تشکیل شده و با تنظیم وزن‌ها از داده الگو یاد می‌گیرد.</p>
+        <svg viewBox="0 0 760 300" role="img" aria-label="ساختار ساده شبکه عصبی شامل ورودی، لایه مخفی و خروجی" style="width:100%;height:auto;background:#faf9fd;border-radius:12px">
+          <g stroke="#a99bd0" stroke-width="2" opacity=".8"><path d="M110 80 L330 60 M110 80 L330 145 M110 80 L330 230 M110 150 L330 60 M110 150 L330 145 M110 150 L330 230 M110 220 L330 60 M110 220 L330 145 M110 220 L330 230 M360 60 L590 110 M360 145 L590 110 M360 230 L590 110"/></g>
+          <g fill="#d9ccff" stroke="#7650d8" stroke-width="2"><circle cx="110" cy="80" r="23"/><circle cx="110" cy="150" r="23"/><circle cx="110" cy="220" r="23"/><circle cx="330" cy="60" r="23"/><circle cx="330" cy="145" r="23"/><circle cx="330" cy="230" r="23"/></g><circle cx="590" cy="110" r="27" fill="#bfe9d6" stroke="#16865b" stroke-width="2"/>
+          <g fill="#211d32" font-size="14" text-anchor="middle"><text x="110" y="285">Input</text><text x="330" y="285">Hidden Layer</text><text x="590" y="160">Output</text><text x="110" y="85">x₁</text><text x="110" y="155">x₂</text><text x="110" y="225">x₃</text><text x="330" y="65">●</text><text x="330" y="150">●</text><text x="330" y="235">●</text><text x="590" y="115">ŷ</text></g>
+        </svg>
+        <ul><li><b>Input Layer:</b> ویژگی‌ها را دریافت می‌کند.</li><li><b>Hidden Layer:</b> محاسبات میانی را انجام می‌دهد و نمایش‌های مفید را یاد می‌گیرد.</li><li><b>Output Layer:</b> نتیجه یا پیش‌بینی را تولید می‌کند.</li><li><b>Neuron:</b> واحد محاسباتی شبکه.</li><li><b>Weight:</b> میزان اثر هر ورودی در محاسبه.</li><li><b>Bias:</b> پارامتر قابل یادگیری دیگری که به محاسبه اضافه می‌شود.</li><li><b>Activation Function:</b> به شبکه امکان یادگیری روابط غیرخطی را می‌دهد.</li></ul>
+        <h3>شبکه چطور یاد می‌گیرد؟</h3>
+        <ol><li><b>Forward Propagation:</b> ورودی از لایه‌ها عبور می‌کند و مدل پیش‌بینی می‌سازد.</li><li><b>Loss:</b> اختلاف پیش‌بینی با پاسخ درست را با یک معیار عددی اندازه می‌گیرد.</li><li><b>Backpropagation:</b> گرادیان‌ها را محاسبه می‌کند تا مشخص شود پارامترها چگونه روی خطا اثر گذاشته‌اند.</li><li><b>Optimizer:</b> با استفاده از گرادیان‌ها وزن‌ها و biasها را به‌روزرسانی می‌کند.</li></ol>
+        <div class="grid"><div class="mini"><b>Epoch</b><p>یک بار عبور کامل از کل داده آموزشی.</p></div><div class="mini"><b>Learning Rate</b><p>اندازه قدم به‌روزرسانی پارامترها؛ خیلی بزرگ ممکن است ناپایدار شود و خیلی کوچک یادگیری را کند می‌کند.</p></div><div class="mini"><b>Batch</b><p>بخشی از داده که در یک مرحله آموزش پردازش می‌شود.</p></div></div>
+        <h3>اولین نمونه کد با Scikit-learn</h3>
+        <pre><code>from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.neural_network import MLPClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+from sklearn.metrics import accuracy_score
+
+iris = load_iris()
+X = iris.data[:, [2, 3]]  # دو ویژگی از گل
+y = iris.target
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+model = make_pipeline(
+    StandardScaler(),
+    MLPClassifier(
+        hidden_layer_sizes=(8,),
+        max_iter=1000,
+        learning_rate_init=0.01,
+        random_state=42
+    )
+)
+model.fit(X_train, y_train)  # آموزش
+predictions = model.predict(X_test)
+print(accuracy_score(y_test, predictions))</code></pre>
+        <ul><li><code>hidden_layer_sizes=(8,)</code>: یک لایه مخفی با ۸ نورون.</li><li><code>hidden_layer_sizes=(16, 8, 4)</code>: سه لایه مخفی با ۱۶، ۸ و ۴ نورون.</li><li><code>fit()</code>: آموزش مدل.</li><li><code>predict()</code>: پیش‌بینی برای ورودی جدید.</li><li><code>random_state=42</code>: تکرارپذیرکردن بخش‌های تصادفی؛ عدد ۴۲ خاص نیست.</li><li><code>make_pipeline</code>: مراحل پیش‌پردازش و مدل را کنار هم نگه می‌دارد و scaler را فقط با داده آموزش fit می‌کند.</li></ul>
+      </section>
+
+      <section class="card" id="review-checklist">
+        <h2>۲۷. چک‌لیست مرور مباحث جدید</h2>
+        <ul>
+          <li>تفاوت try، except، else و finally را توضیح بدهم.</li><li>حالت‌های r، w، a و x فایل را بشناسم.</li><li>تفاوت JSON و CSV و متدهای dump/load را بدانم.</li><li>متدهای GET و POST و status_code و raise_for_status را توضیح بدهم.</li><li>بدانم چرا API Key را در Environment Variable نگه می‌داریم.</li><li>کاربرد venv و pip و requirements.txt را بدانم.</li><li>در یک جمله بگویم Async/Await چرا استفاده می‌شود.</li><li>Decorator و wrapper را با مثال توضیح بدهم.</li><li>تفاوت AI، ML و DL و سه نوع یادگیری ML را بدانم.</li><li>Feature، Label، Train و Test را تشخیص بدهم.</li><li>Overfitting، Cross Validation و Data Leakage را توضیح بدهم.</li><li>Normalization و Standardization و Encoding را مقایسه کنم.</li><li>Precision، Recall، F1 و Confusion Matrix را با مثال توضیح بدهم.</li><li>اجزای Neural Network و روند آموزش آن را شرح بدهم.</li><li>Epoch، Batch و Learning Rate را تعریف کنم.</li>
+        </ul>
+        <div class="note"><b>ادامه مسیر:</b> در جزوه قبلی، Abstraction به‌عنوان مبحث بعدی OOP مشخص شده بود؛ این فایل از مباحث واقعاً مطالعه‌شده تا Neural Network را اضافه می‌کند. Abstraction و موضوعات تکمیلی OOP هنوز در این خلاصه تدریس‌شده فرض نشده‌اند.</div>
+      </section>
+
+      <section class="card" id="references">
+        <h2>۲۸. منابع معتبر برای مطالعه بیشتر</h2>
+        <p>نمودارهای این جزوه به‌صورت شماتیک و آموزشی برای مرور ساخته شده‌اند؛ برای جزئیات رسمی و مثال‌های کامل‌تر از مستندات زیر استفاده کن:</p>
+        <ul>
+          <li><a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener">Python Official Tutorial</a> — مبانی زبان، فایل‌ها، خطاها و کلاس‌ها.</li>
+          <li><a href="https://docs.python.org/3/library/asyncio.html" target="_blank" rel="noopener">Python asyncio Documentation</a> — مفاهیم async و await.</li>
+          <li><a href="https://requests.readthedocs.io/en/latest/" target="_blank" rel="noopener">Requests Documentation</a> — درخواست‌های HTTP.</li>
+          <li><a href="https://scikit-learn.org/stable/user_guide.html" target="_blank" rel="noopener">Scikit-learn User Guide</a> — الگوریتم‌ها، پیش‌پردازش، ارزیابی و شبکه عصبی.</li>
+          <li><a href="https://scikit-learn.org/stable/modules/cross_validation.html" target="_blank" rel="noopener">Scikit-learn: Cross-validation</a> — اعتبارسنجی متقاطع.</li>
+          <li><a href="https://scikit-learn.org/stable/modules/neural_networks_supervised.html" target="_blank" rel="noopener">Scikit-learn: Neural Networks</a> — MLP و شبکه عصبی.</li>
+        </ul>
+      </section>
+
+      <footer>جزوه مرور شخصی · آمادگی مصاحبه کارآموزی هوش مصنوعی</footer>
+    </main>
+  </body>
+</html>
